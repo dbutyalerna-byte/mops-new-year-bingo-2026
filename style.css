@@ -1,0 +1,109 @@
+:root{color-scheme:dark;--plum:#1c0c31;--purple:#341555;--gold:#ffda8a;--cream:#fff2d6;--muted:#e2cde9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 75% 4%,#56237e 0,transparent 37rem),radial-gradient(ellipse at 3% 55%,#3b185e 0,transparent 32rem),#190b2b}
+.shell{width:min(100% - 32px,960px);margin:26px auto 42px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:48px 46px 32px;border:1px solid #8e5c9b;border-radius:28px;background:radial-gradient(ellipse at 77% 65%,#592785 0%,transparent 60%),linear-gradient(130deg,#361556,#241039 76%);box-shadow:0 12px 42px #10051d88}
+.hero-copy{z-index:1}
+h1,h2,p{margin-top:0}
+h1{font-size:clamp(2rem,6.1vw,4.35rem);font-weight:900;line-height:.98;letter-spacing:-.055em;margin-bottom:16px}
+h1 em{font-style:normal;color:var(--gold)}
+.intro{margin:0;font-size:1rem;color:#f1ddf5;max-width:34ch;line-height:1.45}
+.lights{position:absolute;inset:0 4% auto;display:flex;justify-content:space-between;height:27px;border-top:1px solid #ab7f5a;pointer-events:none}
+.lights i{position:relative;display:block;margin-top:8px;width:9px;height:12px;border-radius:50% 50% 47% 47%;background:#ffe5a7;box-shadow:0 0 12px 3px #ffc85788}
+.lights i::before{content:"";position:absolute;left:4px;top:-9px;width:1px;height:9px;background:#a98261}
+.lights i:nth-child(even){margin-top:15px;background:#f4a8f4;box-shadow:0 0 12px 3px #e571f288}
+.lights i:nth-child(even)::before{top:-16px;height:16px}
+.flake{position:absolute;pointer-events:none;color:#fbd88c66;font-size:2rem}
+.flake-a{top:45px;right:26%}.flake-b{bottom:15px;right:16px}
+.game{margin-top:15px;padding:23px;border:1px solid #a87bb06e;border-radius:24px;background:#28113e;box-shadow:0 14px 40px #10051d75}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}
+.game-copy h2{margin-bottom:3px;font-size:1.38rem;letter-spacing:-.02em}
+.game-copy p,.share{margin-bottom:0;color:var(--muted);font-size:.875rem;line-height:1.45}
+.progress-block{flex:0 0 26%;min-width:120px}
+.progress-label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#edddf3;font-size:.875rem}
+.progress-label strong{color:var(--gold);font-size:1.13rem}
+progress{display:block;width:100%;height:8px;margin-top:6px;border:0;border-radius:20px;overflow:hidden;background:#4e2c68}
+progress::-webkit-progress-bar{background:#4e2c68}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#d58939,#ffe2a0);border-radius:20px}
+progress::-moz-progress-bar{background:#ffcf77;border-radius:20px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+button{font:inherit;cursor:pointer}
+.cell{min-width:0;min-height:100px;position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;padding:11px 9px;border:1px solid #ffda8f;border-radius:13px;background:linear-gradient(150deg,#fff3d9,#f2dfbc);color:#311a42;font-size:clamp(.875rem,1.52vw,1.005rem);font-weight:750;line-height:1.18;text-align:center;overflow-wrap:anywhere;box-shadow:0 2px 0 #12062755}
+.cell.center:not([aria-pressed=true]){background:linear-gradient(145deg,#ffe8aa,#efc475)}
+.cell:hover{border-color:white;box-shadow:inset 0 0 0 2px #c18238}
+.cell[aria-pressed=true]{color:#fff3dd;background:#60328a;border-color:#bc8b63;padding-top:20px}
+.cell.winning{border-color:#ffe098;box-shadow:inset 0 0 0 2px #ffc75e,0 0 13px #ffc5676b;background:#74458f}
+.stamp{display:none;position:absolute;top:3px;right:6px;color:#ffe29e;font-size:1.22rem;line-height:1;font-weight:900}
+.cell[aria-pressed=true] .stamp{display:block}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px;z-index:2}
+.feedback{margin:12px 0;min-height:1.35em;color:var(--gold);font-weight:700;font-size:.9rem}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border-radius:10px;font-weight:800;font-size:.875rem}
+.download{background:linear-gradient(#ffe49f,#f4c675);border:1px solid #ffe4a0;color:#2d153a}
+.download:hover{filter:brightness(1.09)}
+.download svg{width:18px;height:18px}
+.reset{color:#f3e1f7;background:transparent;border:1px solid #936ea6}
+.reset:hover:not(:disabled){background:#46215f}
+.reset:disabled{opacity:.52;cursor:default}
+.share{margin-top:10px}
+@media(max-width:600px){
+  .shell{width:calc(100% - 16px);margin:8px auto 24px}
+  .hero{padding:42px 15px 20px;gap:7px;border-radius:19px}
+  h1{font-size:clamp(1.55rem,7.4vw,2.7rem);margin-bottom:10px}
+  .intro{font-size:.9rem}
+  .flake-a{display:none}
+  .game{margin-top:8px;padding:9px;border-radius:16px}
+  .game-top{margin:2px 2px 11px}
+  .game-copy h2{font-size:1.12rem}
+  .game-copy p{font-size:.82rem}
+  .progress-block{min-width:86px}
+  .progress-label{font-size:.79rem}
+  .progress-label strong{font-size:.95rem}
+  .board{gap:4px}
+  .cell{min-height:96px;font-size:clamp(.625rem,2.72vw,.875rem);padding:8px 4px;line-height:1.17;border-radius:8px;hyphens:auto}
+  .cell[aria-pressed=true]{padding-top:16px}
+  .stamp{right:4px;top:2px;font-size:.95rem}
+}
+/* Holiday trim stays outside the playable tiles. */
+body{background-image:url("snow.svg"),radial-gradient(ellipse at 75% 4%,#56237e 0,transparent 37rem),radial-gradient(ellipse at 3% 55%,#3b185e 0,transparent 32rem);background-size:380px 320px,auto,auto}
+.hero{padding-top:74px;padding-bottom:47px;border-color:#c99564;background-image:url("snow.svg"),radial-gradient(ellipse at 77% 65%,#693691 0%,transparent 60%),linear-gradient(130deg,#38135a,#241039 76%);background-size:440px auto,auto,auto}
+.lights{height:39px;top:3px;border-top:0;border-bottom:1px solid #e8b57780;border-radius:0 0 50% 50%}
+.lights i{margin-top:30px}
+.lights i:nth-child(even){margin-top:36px}
+.lights i::before,.lights i:nth-child(even)::before{top:-3px;height:4px;width:3px;left:3px;background:#a98261}
+.lights i:nth-child(3n){background:#f57680;box-shadow:0 0 13px 3px #fa5d7a88}
+.ornaments{position:absolute;inset:0;pointer-events:none}
+.ornaments i{position:absolute;top:22px;right:27%;width:35px;height:35px;border-radius:50%;border:1px solid #ffd28b;background:radial-gradient(circle at 30% 26%,#fff5b9,#da9144 57%,#92502f);box-shadow:0 0 22px #efb76d57}
+.ornaments i::before{content:"";position:absolute;bottom:100%;left:calc(50% - .5px);height:34px;width:1px;background:#e6bc8e}
+.ornaments i:nth-child(2){right:8%;top:48px;width:26px;height:26px;background:radial-gradient(circle at 30% 26%,#ffd1ba,#ba3e65 57%,#772549)}
+.ornaments i:nth-child(2)::before{height:49px}
+.ornaments i:nth-child(3){right:3%;top:24px;width:19px;height:19px}
+.footer-trim{display:flex;justify-content:center;align-items:center;gap:12px;color:#ffd88c;margin:15px 0 1px;font-size:1.04rem}
+.footer-trim span{display:block;width:min(34%,170px);height:1px;background:linear-gradient(90deg,transparent,#eab56b,transparent)}
+.game{border-color:#b584619e}
+@media(max-width:600px){
+  .hero{padding-top:59px;padding-bottom:30px}
+  .ornaments i{right:25%;width:19px;height:19px}
+  .ornaments i:nth-child(2){right:7%;top:41px;width:16px;height:16px}
+  .ornaments i:nth-child(3){display:none}
+  .lights{height:30px}.lights i{margin-top:23px}.lights i:nth-child(even){margin-top:27px}
+}
+.shell{position:relative;z-index:1}
+.hero{display:grid;place-items:center;justify-content:center;min-height:320px;padding:70px 20px 58px;text-align:center}
+.hero-copy{position:relative;z-index:2}
+.hero h1{font-size:clamp(1.95rem,6.1vw,3.8rem);line-height:1;letter-spacing:-.043em;text-shadow:0 3px 20px #190625,0 3px 1px #190625}
+.intro{max-width:37ch;margin-inline:auto;text-shadow:0 2px 6px #1a062c}
+body{display:flow-root;position:relative;isolation:isolate}
+.winter-scene{position:fixed;z-index:0;inset:auto 0 0;display:block;width:100%;height:auto;pointer-events:none;user-select:none;mask-image:linear-gradient(to bottom,transparent,#000 15%)}
+.ornaments{z-index:1}
+@media(min-width:1151px){
+  .shell{width:min(52%,960px)}
+}
+@media(max-width:1150px){
+  body{padding-bottom:clamp(130px,42vw,485px)}
+  .winter-scene{position:absolute}
+}
+@media(max-width:720px){
+  .hero{min-height:0;padding:62px 14px 29px}
+  .hero h1{font-size:clamp(2rem,7.3vw,3.4rem)}
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#230e40">
+<meta name="description" content="Новогоднее бинго МОПs: 25 моментов 2026 года. Отметьте свои и скачайте карточку для комментариев.">
+<title>Новогоднее бинго МОПs</title>
+<link rel="stylesheet" href="style.css?v=winter-scene">
+<script src="bingo.js" defer></script>
+</head>
+<body>
+<img class="winter-scene" src="winter-pug-wallpaper-wide.webp" alt="" aria-hidden="true" width="1774" height="887" fetchpriority="high">
+<div hidden aria-hidden="true">
+  <img class="pug-cluster" src="holiday-pugs-left.webp" alt="" width="780" height="520">
+  <img class="pug-cluster" src="holiday-pugs-right.webp" alt="" width="780" height="520">
+</div>
+<main class="shell">
+  <header class="hero">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ornaments" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-copy">
+      <h1>НОВОГОДНЕЕ<br><em>БИНГО МОПS</em></h1>
+      <p class="intro">Мемы, сделки и немного офиса. Отмечай всё, что было у тебя в этом году.</p>
+    </div>
+    <span class="flake flake-a" aria-hidden="true">❄</span><span class="flake flake-b" aria-hidden="true">❄</span>
+  </header>
+  <section class="game" aria-label="Поле бинго">
+    <div class="game-top">
+      <div class="game-copy">
+        <h2>Твоя карточка</h2>
+        <p>Пять крестиков в ряд, столбик или по диагонали — бинго!</p>
+      </div>
+      <div class="progress-block">
+        <div class="progress-label"><span id="count">0 из 25</span><strong id="percent">0%</strong></div>
+        <progress id="progress" value="0" max="25" aria-label="Отмеченные пункты"></progress>
+      </div>
+    </div>
+    <div class="board" id="board" role="group" aria-label="25 пунктов бинго"></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button class="download" id="download" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Скачать PNG</button>
+      <button class="reset" id="reset" type="button" disabled>Сбросить отметки</button>
+    </div>
+    <p class="share">Скачай карточку и скинь её в комментарии к посту в МОПs 💜</p>
+    <div class="footer-trim" aria-hidden="true">❄ <span></span> ❄</div>
+    <noscript>Для отметок и скачивания карточки нужен JavaScript.</noscript>
+  </section>
+</main>
+</body>
+</html>
